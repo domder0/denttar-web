@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DENT TAR – zubní ordinace Třebíč | MUDr. Kateřina Tarasová</title>
+<meta name="description" content="Zubní ordinace DENT TAR v Třebíči – MUDr. Kateřina Tarasová. Profesionální péče o vaše zuby, bezbolestné ošetření, bělení, protetika, ošetření dětí.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B4A55'/%3E%3Cpath d='M36 26c-10 0-13 10-11 19 2 8 4 19 8 29 2 5 6 4 7-1 2-8 4-13 10-13s8 5 10 13c1 5 5 6 7 1 4-10 6-21 8-29 2-9-1-19-11-19-6 0-9 4-14 4s-8-4-14-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --tmava: #0B4A55;
+    --nejtmavsi: #06323A;
+    --akcent: #0B7A73;
+    --akcent-text: #0B6B66;
+    --svetla: #E4F2F0;
+    --pozadi: #F5F9F9;
+    --text: #13343B;
+    --sedy-text: #4D6B72;
+    --linka: #DCEAEA;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--pozadi); color: var(--text); font-family: Inter, system-ui, sans-serif; line-height: 1.5; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--tmava); }
+  a:hover { color: var(--nejtmavsi); }
+  h1, h2, h3 { font-family: Manrope, sans-serif; color: var(--tmava); margin: 0; }
+  .obal { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .sekce { padding: 80px 0; }
+  .bila { background: #fff; }
+  .stitek { margin: 0 0 8px; font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--akcent-text); }
+  .nadpis { margin: 0 0 32px; font-weight: 800; font-size: clamp(30px, 4vw, 40px); }
+
+  /* HLAVIČKA */
+  .hlavicka { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linka); }
+  .hlavicka .obal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding-top: 12px; padding-bottom: 12px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo span { font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: .04em; color: var(--tmava); }
+  .menu { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; }
+  .menu a { color: var(--text); text-decoration: none; font-weight: 500; }
+  .menu a:hover { color: var(--akcent); }
+  .tlacitko { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 12px 24px; border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--tmava); color: #fff; border: 1.5px solid var(--tmava); }
+  .tlacitko:hover { background: var(--nejtmavsi); color: #fff; }
+  .tlacitko.obrys { background: #fff; color: var(--tmava); }
+  .tlacitko.obrys:hover { background: var(--svetla); color: var(--tmava); }
+
+  /* ÚVOD */
+  .uvod { background: var(--svetla); }
+  .uvod .obal { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 72px; padding-bottom: 72px; }
+  .uvod-text { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .uvod h1 { font-weight: 800; font-size: clamp(36px, 5vw, 56px); line-height: 1.08; }
+  .vyhody { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 24px; }
+  .vyhody li { display: flex; gap: 10px; align-items: center; }
+  .vyhody svg { flex-shrink: 0; }
+  .tlacitka { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+  .uvod-obrazek { flex: 1 1 380px; min-width: 0; display: flex; justify-content: center; }
+  .blob { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1 / 1; }
+  .blob .foto { position: absolute; inset: 0; border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%; overflow: hidden; }
+  .blob .zub { position: absolute; right: -6%; bottom: -4%; width: 42%; filter: drop-shadow(0 10px 18px rgba(11,74,85,.25)); }
+
+  /* Fotka s náhradním políčkem, když obrázek chybí */
+  .foto { background: #C9E7E2; position: relative; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+  .foto::before { content: attr(data-popisek); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #3E6168; font-size: 14px; text-align: center; padding: 8px; }
+
+  /* SLUŽBY */
+  .mrizka { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .karta { background: #fff; border: 1px solid var(--linka); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px; transition: transform .2s, box-shadow .2s; }
+  .karta:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(11,74,85,.12); }
+  .ikona { width: 52px; height: 52px; border-radius: 14px; background: var(--svetla); display: flex; align-items: center; justify-content: center; }
+  .karta h3 { font-size: 20px; }
+  .karta p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--sedy-text); }
+
+  /* POJIŠŤOVNY */
+  .pojistovny { background: var(--tmava); color: #fff; border-radius: 24px; padding: 32px 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .pojistovny h2 { color: #fff; font-size: 24px; }
+  .pojistovny p { margin: 6px 0 0; color: #CFE6E3; font-size: 15px; }
+  .seznam-poj { display: flex; flex-wrap: wrap; gap: 10px; }
+  .poj { background: #fff; color: var(--tmava); border-radius: 12px; padding: 10px 16px; display: flex; flex-direction: column; align-items: center; min-width: 64px; }
+  .poj b { font-family: Manrope, sans-serif; font-weight: 800; font-size: 18px; }
+  .poj span { font-size: 13px; color: var(--sedy-text); }
+
+  /* AKTUALITY */
+  .aktualita { background: var(--pozadi); border: 1px solid var(--linka); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+  .aktualita .datum { align-self: flex-start; background: var(--tmava); color: #fff; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+  .aktualita h3 { font-size: 20px; }
+  .aktualita p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--sedy-text); }
+  .aktualita.dulezite { background: #FFF4E5; border-color: #F2D3A6; }
+  .aktualita.dulezite .datum { background: #8A4B00; }
+  .aktualita.dulezite h3, .aktualita.dulezite p { color: #5C3200; }
+
+  /* TÝM */
+  .clen { background: #fff; border: 1px solid var(--linka); border-radius: 24px; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; max-width: 760px; }
+  .clen .foto { width: 200px; height: 240px; border-radius: 18px; overflow: hidden; flex-shrink: 0; }
+  .clen h3 { font-weight: 800; font-size: 28px; }
+  .clen p { margin: 10px 0 0; font-size: 17px; color: var(--sedy-text); }
+
+  /* GALERIE */
+  .galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .galerie button { padding: 0; border: 0; cursor: zoom-in; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 4; background: none; }
+  .galerie .foto { display: block; width: 100%; height: 100%; background: var(--svetla); }
+  .galerie img { transition: transform .3s; }
+  .galerie button:hover img { transform: scale(1.04); }
+  .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(6,50,58,.92); display: none; align-items: center; justify-content: center; padding: 24px; }
+  .lightbox.otevreno { display: flex; }
+  .lightbox img { max-height: 88vh; border-radius: 12px; }
+  .lightbox button { position: absolute; background: #fff; color: var(--tmava); border: 0; border-radius: 999px; width: 48px; height: 48px; font-size: 24px; cursor: pointer; }
+  .lb-zavrit { top: 20px; right: 20px; }
+  .lb-pred { left: 20px; top: 50%; transform: translateY(-50%); }
+  .lb-dalsi { right: 20px; top: 50%; transform: translateY(-50%); }
+
+  /* KONTAKT */
+  .kontakt { display: flex; flex-wrap: wrap; gap: 24px; }
+  .kontakt-levy { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .mapa { border-radius: 24px; overflow: hidden; height: 300px; background: #DDEBE8; }
+  .mapa iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .udaje { background: #fff; border: 1px solid var(--linka); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .udaje h3 { font-size: 22px; }
+  .udaje p { margin: 0; }
+  .udaje .male { font-size: 14px; color: var(--sedy-text); }
+  .odkazy { display: flex; flex-wrap: wrap; gap: 10px 28px; font-weight: 600; }
+  .hodiny { flex: 1 1 420px; min-width: 0; background: var(--tmava); color: #fff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px; }
+  .hodiny h3 { color: #fff; font-size: 24px; }
+  .den { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.18); }
+  .den:last-child { border-bottom: 0; }
+  .den b { font-weight: 600; }
+  .poznamky { background: rgba(255,255,255,.1); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #E3F1EF; }
+  .poznamky p { margin: 0; }
+  .poznamky strong { color: #fff; }
+
+  /* PATIČKA */
+  .paticka { background: var(--nejtmavsi); color: #CFE6E3; }
+  .paticka .obal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 40px; padding-bottom: 40px; }
+  .paticka .znacka { font-family: Manrope, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: .04em; color: #fff; }
+  .paticka nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
+  .paticka a { color: #CFE6E3; text-decoration: none; }
+  .paticka a:hover { color: #fff; }
+
+  @media (max-width: 640px) {
+    .sekce { padding: 56px 0; }
+    .hlavicka { position: static; }
+    html { scroll-padding-top: 0; }
+    .hlavicka .tlacitko { padding: 10px 16px; }
+    .menu { gap: 6px 18px; font-size: 14px; }
+    .clen .foto { width: 100%; height: 320px; }
+    .den { flex-direction: column; gap: 2px; }
+  }
+
+  /* ===== VYLEPŠENÝ VZHLED ===== */
+  .uvod { background: radial-gradient(900px 500px at 85% 20%, #CBEAE5 0%, transparent 70%), linear-gradient(180deg, #EDF7F6 0%, var(--svetla) 100%); }
+  .uvod h1 { letter-spacing: -.02em; text-wrap: balance; }
+  .vyhody li:last-child { grid-column: 1 / -1; }
+  .vyhody li { background: rgba(255,255,255,.75); border: 1px solid #D3E8E5; border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+  .blob .foto { border-radius: 32px; box-shadow: 0 30px 60px -20px rgba(11,74,85,.35); border: 8px solid #fff; }
+  .blob .zub { width: 28%; right: -5%; bottom: -5%; z-index: 3; }
+  .tlacitko { transition: transform .2s, box-shadow .2s, background .2s; }
+  .tlacitko:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(11,74,85,.22); }
+  .nadpis::after { content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; margin-top: 12px; background: linear-gradient(90deg, var(--akcent), #4FB8AC); }
+  .karta { box-shadow: 0 2px 10px rgba(11,74,85,.04); }
+  .karta:hover { border-color: #A9D8D1; }
+  .ikona { transition: background .2s; }
+  .ikona svg { transition: stroke .2s; }
+  .karta:hover .ikona { background: var(--tmava); }
+  .karta:hover .ikona svg { stroke: #fff; }
+  .pojistovny, .hodiny { background: linear-gradient(135deg, #0F5C69 0%, var(--tmava) 45%, var(--nejtmavsi) 100%); }
+  .clen, .udaje, .mapa { box-shadow: 0 12px 30px -18px rgba(11,74,85,.3); }
+  .menu a { padding: 4px 0; border-bottom: 2px solid transparent; }
+  .menu a.aktivni { color: var(--akcent); border-bottom-color: var(--akcent); }
+  .galerie button { box-shadow: 0 10px 24px -16px rgba(11,74,85,.5); }
+  .galerie button:focus-visible { outline: 3px solid var(--akcent); outline-offset: 3px; }
+  @media (min-width: 900px) {
+    .galerie { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .galerie button:first-child { grid-column: span 2; aspect-ratio: auto; }
+    .galerie button:first-child img { position: absolute; inset: 0; }
+  }
+  .js .objevit { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s; }
+  .js .objevit.videt { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .objevit { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HLAVIČKA A MENU ===================== -->
+<header class="hlavicka" id="homepage-main">
+  <div class="obal">
+    <a href="#homepage-main" class="logo" aria-label="DENT TAR – úvod">
+      <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#0B4A55"/><path d="M36 26c-10 0-13 10-11 19 2 8 4 19 8 29 2 5 6 4 7-1 2-8 4-13 10-13s8 5 10 13c1 5 5 6 7 1 4-10 6-21 8-29 2-9-1-19-11-19-6 0-9 4-14 4s-8-4-14-4z" fill="#fff"/></svg>
+      <span>DENT TAR</span>
+    </a>
+    <nav class="menu" aria-label="Hlavní menu">
+      <a href="#nase-sluzby">Naše služby</a>
+      <a href="#aktuality">Aktuality</a>
+      <a href="#nas-tym">Náš tým</a>
+      <a href="#fotogalerie">Fotogalerie</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="tel:+420568421601" class="tlacitko">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      568 421 601
+    </a>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== ÚVOD ===================== -->
+<section class="uvod">
+  <div class="obal">
+    <div class="uvod-text">
+      <p class="stitek" style="margin:0">Zubní ordinace Třebíč · MUDr. Kateřina Tarasová</p>
+      <h1>Profesionální péče o vaše zuby.</h1>
+      <ul class="vyhody">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Individuální přístup</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Bezbolestné ošetření</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Moderní přístroje</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Špičkové materiály</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Příjemné prostředí</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Spokojení pacienti</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Profesionální čištění a bělení zubů</li>
+      </ul>
+      <div class="tlacitka">
+        <a href="#nase-sluzby" class="tlacitko">Naše služby</a>
+        <a href="#kontakt" class="tlacitko obrys">Ordinační hodiny a kontakt</a>
+      </div>
+    </div>
+    <div class="uvod-obrazek">
+      <div class="blob">
+        <!-- OBRÁZEK: obrazky/ordinace.jpg -->
+        <div class="foto" data-popisek="Fotka ordinace">
+          <img src="obrazky/ordinace.jpg" alt="Zubní ordinace DENT TAR" onerror="this.remove()">
+        </div>
+        <svg class="zub" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><path d="M36 24c-11 0-14 11-12 20 2 9 4 20 8 31 2 5 7 5 8-1 2-8 4-14 10-14s8 6 10 14c1 6 6 6 8 1 4-11 6-22 8-31 2-9-1-20-12-20-6 0-9 4-14 4s-8-4-14-4z" fill="#E4F2F0" stroke="#0B4A55" stroke-width="3" stroke-linejoin="round"/><path d="M72 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#4FB8AC"/><path d="M22 70l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#4FB8AC"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NAŠE SLUŽBY ===================== -->
+<section id="nase-sluzby" class="sekce" style="padding-bottom:40px">
+  <div class="obal">
+    <p class="stitek">Co pro vás děláme</p>
+    <h2 class="nadpis">Naše služby</h2>
+    <div class="mrizka">
+      <div class="karta">
+        <div class="ikona"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B4A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <h3>Bezbolestné ošetření</h3>
+        <p>Bezbolestné ošetření s využitím anestezie a dechového analgetika Entonox, což je účinné analgetikum pro senzitivní pacienty k potlačení strachu při zákroku, zároveň zajišťuje úlevu od krátkodobé bolesti bez vedlejších účinků.</p>
+      </div>
+      <div class="karta">
+        <div class="ikona"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B4A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Prevence zubního kazu</h3>
+        <p>Prevence zubního kazu pomocí hygienických instruktáží, fluoridace zubů, pečetěním fissur a v neposlední řadě prodejem vybraných hygienických pomůcek přímo v naší ordinaci.</p>
+      </div>
+      <div class="karta">
+        <div class="ikona"><svg width="28" height="28" viewBox="0 0 100 100" fill="none" stroke="#0B4A55" stroke-width="7" stroke-linejoin="round" aria-hidden="true"><path d="M33 14c-14 0-18 14-15 26 3 12 5 25 10 39 3 7 9 6 10-1 2-11 5-17 12-17s10 6 12 17c1 7 7 8 10 1 5-14 7-27 10-39 3-12-1-26-15-26-8 0-11 5-17 5s-9-5-17-5z"/></svg></div>
+        <h3>Záchovná stomatologie</h3>
+        <p>Záchovná stomatologie s využitím špičkových moderních výplňových materiálů</p>
+      </div>
+      <div class="karta">
+        <div class="ikona"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B4A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/><path d="M5 22h14"/></svg></div>
+        <h3>Protetika</h3>
+        <p>Protetické ošetření od samostatných fixních korunek, přes fixní můstky až k snímacím náhradám chrupu</p>
+      </div>
+      <div class="karta">
+        <div class="ikona"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B4A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l2-5 3 10 3-14 3 12 2-3h4"/></svg></div>
+        <h3>Piezochirurgie</h3>
+        <p>Stomatologické ošetření pomocí nejmodernější technologie – piezochirurgie</p>
+      </div>
+      <div class="karta">
+        <div class="ikona"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B4A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></div>
+        <h3>Ošetření dětí</h3>
+        <p>Zubní ošetření dětí jakéhokoliv věku</p>
+      </div>
+      <div class="karta">
+        <div class="ikona"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B4A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+        <h3>Bělení zubů</h3>
+        <p>Bělení zubů formou domácího nebo ordinačního bělení</p>
+      </div>
+      <div class="karta">
+        <div class="ikona"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B4A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></div>
+        <h3>Air flow</h3>
+        <p>Air flow neboli pískování zubů, což je odstranění zubních pigmentů jemným proudem vody, vzduchu a speciálního prášku</p>
+      </div>
+      <div class="karta">
+        <div class="ikona"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B4A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></svg></div>
+        <h3>Ozdobení zubů kamínky</h3>
+        <p>Ozdobení zubů speciálními kamínky</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== POJIŠŤOVNY ===================== -->
+<section style="padding: 24px 0 72px">
+  <div class="obal">
+    <div class="pojistovny">
+      <div>
+        <h2>Smluvní zdravotní pojišťovny</h2>
+        <p>Jsme smluvním partnerem těchto pojišťoven.</p>
+      </div>
+      <div class="seznam-poj">
+        <div class="poj"><b>VZP</b><span>111</span></div>
+        <div class="poj"><b>VoZP</b><span>201</span></div>
+        <div class="poj"><b>ČPZP</b><span>205</span></div>
+        <div class="poj"><b>OZP</b><span>207</span></div>
+        <div class="poj"><b>ZPMV</b><span>221</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AKTUALITY ===================== -->
+<!--
+  JAK UPRAVIT AKTUALITY:
+  • Každá aktualita je jeden blok <div class="aktualita"> ... </div>.
+  • Novou přidáte tak, že zkopírujete celý blok (od <div class="aktualita"> po jeho </div>)
+    a vložíte ho NAHORU, hned pod řádek <div class="mrizka">. Pak přepíšete datum, nadpis a text.
+  • Starou smažete tak, že smažete celý její blok.
+  • Oranžová (důležitá) aktualita má class="aktualita dulezite".
+
+  ŠABLONA NA KOPÍROVÁNÍ:
+      <div class="aktualita">
+        <span class="datum">1. 1. 2027</span>
+        <h3>Nadpis aktuality</h3>
+        <p>Text aktuality.</p>
+      </div>
+-->
+<section id="aktuality" class="sekce bila">
+  <div class="obal">
+    <p class="stitek">Novinky z ordinace</p>
+    <h2 class="nadpis">Aktuality</h2>
+    <div class="mrizka">
+
+      <div class="aktualita dulezite">
+        <span class="datum">Důležité</span>
+        <h3>Nepřijímáme nové pacienty</h3>
+        <p>Z důvodu plné kapacity ordinace nepřijímáme nové pacienty.</p>
+      </div>
+
+      <div class="aktualita">
+        <span class="datum">26. 11.</span>
+        <h3>Upravená ordinační doba</h3>
+        <p>26. 11. je ordinace otevřena od 7 do 11 hodin.</p>
+      </div>
+
+      <div class="aktualita">
+        <span class="datum">27. 11. 2026</span>
+        <h3>Ordinace zrušena</h3>
+        <p>27. 11. 2026 je ordinace ze zdravotních důvodů zrušena. Zástup se nepodařilo zajistit, omlouváme se.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NÁŠ TÝM ===================== -->
+<section id="nas-tym" class="sekce">
+  <div class="obal">
+    <p class="stitek">Kdo se o vás postará</p>
+    <h2 class="nadpis">Náš tým</h2>
+    <div class="clen">
+      <!-- OBRÁZEK: obrazky/lekarka.jpg -->
+      <div class="foto" data-popisek="Foto lékařky">
+        <img src="obrazky/lekarka.jpg" alt="MUDr. Kateřina Tarasová" onerror="this.remove()">
+      </div>
+      <div style="flex: 1 1 280px; min-width: 0">
+        <h3>MUDr. Kateřina Tarasová</h3>
+        <p>Praktická zubní lékařka</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOTOGALERIE ===================== -->
+<!-- OBRÁZKY: obrazky/galerie-1.jpg až obrazky/galerie-7.jpg -->
+<section id="fotogalerie" class="sekce bila">
+  <div class="obal">
+    <p class="stitek">Nahlédněte k nám</p>
+    <h2 class="nadpis">Fotogalerie</h2>
+    <div class="galerie">
+      <button type="button" aria-label="Zvětšit obrázek 1"><span class="foto" data-popisek="Obrázek 1"><img src="obrazky/galerie-1.jpg" alt="Fotogalerie – obrázek 1" loading="lazy" onerror="this.remove()"></span></button>
+      <button type="button" aria-label="Zvětšit obrázek 2"><span class="foto" data-popisek="Obrázek 2"><img src="obrazky/galerie-2.jpg" alt="Fotogalerie – obrázek 2" loading="lazy" onerror="this.remove()"></span></button>
+      <button type="button" aria-label="Zvětšit obrázek 3"><span class="foto" data-popisek="Obrázek 3"><img src="obrazky/galerie-3.jpg" alt="Fotogalerie – obrázek 3" loading="lazy" onerror="this.remove()"></span></button>
+      <button type="button" aria-label="Zvětšit obrázek 4"><span class="foto" data-popisek="Obrázek 4"><img src="obrazky/galerie-4.jpg" alt="Fotogalerie – obrázek 4" loading="lazy" onerror="this.remove()"></span></button>
+      <button type="button" aria-label="Zvětšit obrázek 5"><span class="foto" data-popisek="Obrázek 5"><img src="obrazky/galerie-5.jpg" alt="Fotogalerie – obrázek 5" loading="lazy" onerror="this.remove()"></span></button>
+      <button type="button" aria-label="Zvětšit obrázek 6"><span class="foto" data-popisek="Obrázek 6"><img src="obrazky/galerie-6.jpg" alt="Fotogalerie – obrázek 6" loading="lazy" onerror="this.remove()"></span></button>
+      <button type="button" aria-label="Zvětšit obrázek 7"><span class="foto" data-popisek="Obrázek 7"><img src="obrazky/galerie-7.jpg" alt="Fotogalerie – obrázek 7" loading="lazy" onerror="this.remove()"></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KONTAKT ===================== -->
+<section id="kontakt" class="sekce">
+  <div class="obal">
+    <p class="stitek">Kde nás najdete</p>
+    <h2 class="nadpis">Kontakt</h2>
+    <div class="kontakt">
+      <div class="kontakt-levy">
+        <div class="mapa">
+          <iframe src="https://maps.google.com/maps?q=Smila%20Osovsk%C3%A9ho%2020%2F35%2C%20674%2001%20T%C5%99eb%C3%AD%C4%8D&z=16&output=embed" title="Mapa – Smila Osovského 20/35, Třebíč" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="udaje">
+          <h3>DENT TAR s.r.o.</h3>
+          <p>Smila Osovského 20/35<br>Třebíč 674 01</p>
+          <div class="odkazy">
+            <a href="tel:+420568421601">Tel.: 568 421 601</a>
+            <a href="mailto:katerina.tarasova@denttar.cz">katerina.tarasova@denttar.cz</a>
+          </div>
+          <p class="male">IČO: 29363322 · DIČ: CZ29363322<br>Spisová značka C 75402 vedená u Krajského soudu v Brně</p>
+        </div>
+      </div>
+      <div class="hodiny">
+        <h3>Ordinační hodiny</h3>
+        <div>
+          <div class="den"><b>Pondělí</b><span>7:00–12:00 · 13:00–16:00</span></div>
+          <div class="den"><b>Úterý</b><span>7:00–12:00 · 13:00–15:30</span></div>
+          <div class="den"><b>Středa</b><span>7:00–12:00 · 13:00–15:00</span></div>
+          <div class="den"><b>Čtvrtek</b><span>12:30–17:00</span></div>
+          <div class="den"><b>Pátek</b><span>7:00–13:00</span></div>
+        </div>
+        <div class="poznamky">
+          <p><strong>Po–Čt 12:00–12:30</strong> – konzultace podle objednání.</p>
+          <p><strong>Akutní bolestivé případy</strong> ošetřujeme každý den kromě čtvrtka v čase 7:00–9:30 mezi objednanými pacienty. Počítejte prosím s delší čekací dobou.</p>
+          <p>Objednat se můžete telefonicky nebo osobně. Prosíme, respektujte polední pauzu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== PATIČKA ===================== -->
+<footer class="paticka">
+  <div class="obal">
+    <span class="znacka">DENT TAR</span>
+    <nav aria-label="Menu v patičce">
+      <a href="#nase-sluzby">Naše služby</a>
+      <a href="#aktuality">Aktuality</a>
+      <a href="#nas-tym">Náš tým</a>
+      <a href="#fotogalerie">Fotogalerie</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Zvětšení fotek z galerie -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotogalerie">
+  <img id="lb-obrazek" src="" alt="">
+  <button type="button" class="lb-zavrit" aria-label="Zavřít">×</button>
+  <button type="button" class="lb-pred" aria-label="Předchozí">‹</button>
+  <button type="button" class="lb-dalsi" aria-label="Další">›</button>
+</div>
+
+<script>
+(function () {
+  // plynulé objevení karet při posouvání
+  if ('IntersectionObserver' in window) {
+    var prvky = document.querySelectorAll('.karta, .aktualita, .clen, .pojistovny, .galerie button');
+    var io = new IntersectionObserver(function (z) {
+      z.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        el.classList.add('videt');
+        io.unobserve(el);
+        setTimeout(function () { el.classList.remove('objevit', 'videt'); }, 700);
+      });
+    }, { threshold: 0.1 });
+    document.documentElement.classList.add('js');
+    prvky.forEach(function (el) { el.classList.add('objevit'); io.observe(el); });
+
+    // zvýraznění aktuální sekce v menu
+    var odkazy = document.querySelectorAll('.menu a');
+    var so = new IntersectionObserver(function (z) {
+      z.forEach(function (e) {
+        odkazy.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + e.target.id) a.classList.toggle('aktivni', e.isIntersecting);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (x) { so.observe(x); });
+  }
+})();
+
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-obrazek');
+  var tlacitka = Array.prototype.slice.call(document.querySelectorAll('.galerie button'));
+  var aktualni = 0;
+
+  function fotky() {
+    // jen fotky, které se opravdu načetly
+    return tlacitka.filter(function (b) { return b.querySelector('img'); });
+  }
+  function ukaz(i) {
+    var f = fotky();
+    if (!f.length) return;
+    aktualni = (i + f.length) % f.length;
+    var img = f[aktualni].querySelector('img');
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+  }
+  tlacitka.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = fotky();
+      var i = f.indexOf(b);
+      if (i === -1) return;
+      ukaz(i);
+      lb.classList.add('otevreno');
+    });
+  });
+  function zavri() { lb.classList.remove('otevreno'); }
+  lb.querySelector('.lb-zavrit').addEventListener('click', zavri);
+  lb.querySelector('.lb-pred').addEventListener('click', function () { ukaz(aktualni - 1); });
+  lb.querySelector('.lb-dalsi').addEventListener('click', function () { ukaz(aktualni + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) zavri(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('otevreno')) return;
+    if (e.key === 'Escape') zavri();
+    if (e.key === 'ArrowLeft') ukaz(aktualni - 1);
+    if (e.key === 'ArrowRight') ukaz(aktualni + 1);
+  });
+})();
+</script>
+</body>
+</html>
